@@ -1,0 +1,145 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-sans: 'DM Sans', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    --font-signature: 'Caveat', 'Brush Script MT', cursive;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    font-family: var(--font-sans);
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono,
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .font-signature {
+    font-family: var(--font-signature);
+  }
+}
+
+/* Tactile thin studio scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(113, 113, 122, 0.28);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(113, 113, 122, 0.48);
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(161, 161, 170, 0.22);
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(161, 161, 170, 0.38);
+}
+
+/* PDF Sheet subtle elevation (simplified in legacy/KitKat mode) */
+.pdf-sheet-shadow {
+  -webkit-box-shadow: 0 2px 10px rgba(9, 9, 11, 0.12);
+  box-shadow:
+    0 1px 2px rgba(9, 9, 11, 0.06),
+    0 8px 24px -4px rgba(9, 9, 11, 0.1),
+    0 20px 44px -12px rgba(9, 9, 11, 0.08);
+}
+
+.dark .pdf-sheet-shadow {
+  -webkit-box-shadow: 0 2px 14px rgba(0, 0, 0, 0.5);
+  box-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.4),
+    0 16px 36px -8px rgba(0, 0, 0, 0.6);
+}
+
+/* Legacy Android 4.4.4 / Low-Memory performance overrides */
+.legacy-mode .pdf-sheet-shadow,
+.dark.legacy-mode .pdf-sheet-shadow {
+  -webkit-box-shadow: none;
+  box-shadow: none;
+  border: 1px solid #d4d4d8;
+}
+
+.dark.legacy-mode .pdf-sheet-shadow {
+  border: 1px solid #2e3340;
+}
+
+.legacy-mode *,
+.legacy-mode *::before,
+.legacy-mode *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* Touch optimization for drawing & dragging on older WebViews */
+.touch-canvas-lock {
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.legacy-scroll {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Paper reading filters applied strictly to the PDF bitmap layer */
+.pdf-filter-none {
+  -webkit-filter: none;
+  filter: none;
+}
+
+.pdf-filter-sepia {
+  -webkit-filter: sepia(0.38) brightness(0.97) contrast(0.96);
+  filter: sepia(0.38) brightness(0.97) contrast(0.96);
+}
+
+.pdf-filter-night {
+  -webkit-filter: invert(0.92) hue-rotate(180deg) contrast(0.92) brightness(0.95);
+  filter: invert(0.92) hue-rotate(180deg) contrast(0.92) brightness(0.95);
+}
+
+.pdf-filter-contrast {
+  -webkit-filter: contrast(1.22) brightness(1.02) grayscale(0.25);
+  filter: contrast(1.22) brightness(1.02) grayscale(0.25);
+}
+
+/* Smooth reduced motion respect */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

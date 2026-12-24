@@ -1,0 +1,1476 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=3.0, user-scalable=yes"
+    />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="theme-color" content="#14171F" />
+    <title>Folyo Tablet — Android 4.4.4 PDF Stüdyo</title>
+    <style type="text/css">
+      * {
+        -webkit-box-sizing: border-box;
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+        background-color: #eceef2;
+        color: #18181b;
+        -webkit-text-size-adjust: 100%;
+        -webkit-tap-highlight-color: transparent;
+      }
+      body.dark {
+        background-color: #0d0f14;
+        color: #f4f4f5;
+      }
+
+      /* Top Header - pure table/inline-block safe layout for Chromium 30-33 */
+      .topbar {
+        width: 100%;
+        height: 52px;
+        background-color: #ffffff;
+        border-bottom: 1px solid #d4d4d8;
+        padding: 0 10px;
+        display: table;
+      }
+      body.dark .topbar {
+        background-color: #14171f;
+        border-bottom-color: #27272a;
+      }
+      .topbar-left,
+      .topbar-right {
+        display: table-cell;
+        vertical-align: middle;
+        white-space: nowrap;
+      }
+      .topbar-right {
+        text-align: right;
+      }
+      .brand {
+        font-size: 18px;
+        font-weight: bold;
+        color: #18181b;
+        margin-right: 6px;
+        vertical-align: middle;
+      }
+      body.dark .brand {
+        color: #ffffff;
+      }
+      .doc-title {
+        font-size: 13px;
+        color: #52525b;
+        vertical-align: middle;
+        max-width: 220px;
+        display: inline-block;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      body.dark .doc-title {
+        color: #a1a1aa;
+      }
+
+      /* Buttons - big 40-44px tablet touch targets */
+      .btn {
+        display: inline-block;
+        vertical-align: middle;
+        height: 40px;
+        line-height: 38px;
+        padding: 0 12px;
+        margin-left: 4px;
+        border: 1px solid #d4d4d8;
+        border-radius: 6px;
+        background-color: #ffffff;
+        color: #18181b;
+        font-size: 12px;
+        font-weight: bold;
+        text-decoration: none;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      body.dark .btn {
+        background-color: #1f2430;
+        border-color: #3f3f46;
+        color: #f4f4f5;
+      }
+      .btn:active {
+        background-color: #e4e4e7;
+      }
+      .btn-primary {
+        background-color: #2563eb;
+        border-color: #2563eb;
+        color: #ffffff;
+      }
+      body.dark .btn-primary {
+        background-color: #2563eb;
+        border-color: #3b82f6;
+        color: #ffffff;
+      }
+      .btn-primary:active {
+        background-color: #1d4ed8;
+      }
+      .btn-active {
+        background-color: #2563eb;
+        border-color: #2563eb;
+        color: #ffffff;
+      }
+      body.dark .btn-active {
+        background-color: #2563eb;
+        border-color: #3b82f6;
+        color: #ffffff;
+      }
+      .btn-danger {
+        color: #dc2626;
+      }
+      body.dark .btn-danger {
+        color: #f87171;
+      }
+      .btn:disabled {
+        opacity: 0.4;
+      }
+
+      /* Scrollable Editing Toolbar */
+      .toolbar {
+        width: 100%;
+        height: 52px;
+        background-color: #fafafa;
+        border-bottom: 1px solid #d4d4d8;
+        padding: 5px 8px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        white-space: nowrap;
+        -webkit-overflow-scrolling: touch;
+      }
+      .toolbar .btn {
+        height: 38px;
+        line-height: 36px;
+        padding: 0 8px;
+        margin-left: 2px;
+        font-size: 11px;
+      }
+      body.dark .toolbar {
+        background-color: #181c26;
+        border-bottom-color: #27272a;
+      }
+      .tool-sep {
+        display: inline-block;
+        vertical-align: middle;
+        width: 1px;
+        height: 24px;
+        background-color: #d4d4d8;
+        margin: 0 4px;
+      }
+      body.dark .tool-sep {
+        background-color: #3f3f46;
+      }
+      .color-dot {
+        display: inline-block;
+        vertical-align: middle;
+        width: 22px;
+        height: 22px;
+        border-radius: 11px;
+        border: 2px solid #a1a1aa;
+        margin-left: 3px;
+        cursor: pointer;
+      }
+      .color-dot.selected {
+        border-color: #2563eb;
+        border-width: 3px;
+      }
+
+      /* Main Workspace Area */
+      .workspace {
+        position: absolute;
+        top: 104px;
+        bottom: 50px;
+        left: 0;
+        right: 0;
+        overflow: hidden;
+      }
+
+      /* Left Page Index Sidebar (Tablet Landscape) */
+      .sidebar {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        width: 196px;
+        background-color: #ffffff;
+        border-right: 1px solid #d4d4d8;
+        overflow-y: auto;
+        padding: 8px;
+        -webkit-overflow-scrolling: touch;
+        display: block;
+      }
+      body.dark .sidebar {
+        background-color: #14171f;
+        border-right-color: #27272a;
+      }
+      .sidebar.hidden {
+        display: none;
+      }
+      .page-item {
+        display: block;
+        width: 100%;
+        text-align: left;
+        padding: 10px;
+        margin-bottom: 6px;
+        border: 1px solid #e4e4e7;
+        border-radius: 6px;
+        background-color: #f4f4f5;
+        color: #18181b;
+        font-size: 12px;
+        cursor: pointer;
+      }
+      body.dark .page-item {
+        background-color: #1b202b;
+        border-color: #27272a;
+        color: #e4e4e7;
+      }
+      .page-item.active {
+        border-color: #2563eb;
+        background-color: #eff6ff;
+        color: #1d4ed8;
+        font-weight: bold;
+      }
+      body.dark .page-item.active {
+        background-color: #172554;
+        color: #93c5fd;
+        border-color: #3b82f6;
+      }
+      .page-item-sub {
+        display: block;
+        font-size: 10px;
+        font-weight: normal;
+        color: #71717a;
+        margin-top: 2px;
+      }
+
+      /* Right AI Assistant Panel */
+      .assistant-panel {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        right: 0;
+        width: 290px;
+        max-width: 92%;
+        background-color: #ffffff;
+        border-left: 1px solid #d4d4d8;
+        padding: 10px;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        z-index: 20;
+        display: none;
+      }
+      body.dark .assistant-panel {
+        background-color: #14171f;
+        border-left-color: #27272a;
+      }
+      .assistant-panel.open {
+        display: block;
+      }
+      .ai-title {
+        font-size: 14px;
+        font-weight: bold;
+        margin-bottom: 8px;
+      }
+      .ai-textarea {
+        width: 100%;
+        height: 68px;
+        border: 1px solid #d4d4d8;
+        border-radius: 6px;
+        padding: 8px;
+        font-size: 12px;
+        margin-top: 8px;
+        background-color: #ffffff;
+        color: #18181b;
+      }
+      body.dark .ai-textarea {
+        background-color: #1f2430;
+        border-color: #3f3f46;
+        color: #f4f4f5;
+      }
+      .ai-select {
+        width: 100%;
+        height: 36px;
+        border: 1px solid #d4d4d8;
+        border-radius: 6px;
+        margin-top: 6px;
+        padding: 0 8px;
+        font-size: 12px;
+        background-color: #ffffff;
+        color: #18181b;
+      }
+      body.dark .ai-select {
+        background-color: #1f2430;
+        border-color: #3f3f46;
+        color: #f4f4f5;
+      }
+      .ai-result {
+        margin-top: 10px;
+        padding: 10px;
+        border: 1px solid #e4e4e7;
+        border-radius: 6px;
+        background-color: #f8fafc;
+        font-size: 12px;
+        line-height: 1.5;
+        white-space: pre-wrap;
+        word-wrap: break-word;
+      }
+      body.dark .ai-result {
+        background-color: #1b202b;
+        border-color: #27272a;
+        color: #e4e4e7;
+      }
+
+      /* Canvas Stage */
+      .stage {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 196px;
+        right: 0;
+        overflow: auto;
+        -webkit-overflow-scrolling: touch;
+        padding: 14px;
+        text-align: center;
+      }
+      .stage.full-left {
+        left: 0;
+      }
+      .stage.with-ai {
+        right: 290px;
+      }
+      .sheet-wrap {
+        position: relative;
+        display: inline-block;
+        background-color: #ffffff;
+        border: 1px solid #cbd5e1;
+        text-align: left;
+      }
+      .sheet-wrap.filter-sepia {
+        background-color: #f7f1e3;
+      }
+      .sheet-wrap.filter-night {
+        background-color: #18181b;
+      }
+      #pdf-canvas {
+        display: block;
+      }
+      .draw-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        touch-action: none;
+      }
+      .local-pdf-frame {
+        display: none;
+        width: 100%;
+        height: 100%;
+        border: 0;
+        background-color: #ffffff;
+      }
+
+      /* Bottom Viewport Bar */
+      .bottombar {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 50px;
+        background-color: #ffffff;
+        border-top: 1px solid #d4d4d8;
+        padding: 0 10px;
+        display: table;
+        width: 100%;
+      }
+      body.dark .bottombar {
+        background-color: #14171f;
+        border-top-color: #27272a;
+      }
+      .bottom-left,
+      .bottom-right {
+        display: table-cell;
+        vertical-align: middle;
+        white-space: nowrap;
+      }
+      .bottom-right {
+        text-align: right;
+      }
+      .page-indicator {
+        display: inline-block;
+        vertical-align: middle;
+        font-size: 13px;
+        font-weight: bold;
+        padding: 0 8px;
+      }
+
+      /* Modal dialog */
+      .modal-bg {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: rgba(0, 0, 0, 0.55);
+        z-index: 50;
+        text-align: center;
+        padding-top: 60px;
+      }
+      .modal-bg.open {
+        display: block;
+      }
+      .modal-box {
+        display: inline-block;
+        width: 90%;
+        max-width: 420px;
+        background-color: #ffffff;
+        border-radius: 8px;
+        border: 1px solid #d4d4d8;
+        padding: 16px;
+        text-align: left;
+      }
+      body.dark .modal-box {
+        background-color: #171b24;
+        border-color: #3f3f46;
+        color: #f4f4f5;
+      }
+      .toast {
+        display: none;
+        position: fixed;
+        bottom: 58px;
+        left: 50%;
+        width: 280px;
+        margin-left: -140px;
+        background-color: #18181b;
+        color: #ffffff;
+        font-size: 12px;
+        font-weight: bold;
+        text-align: center;
+        padding: 9px 12px;
+        border-radius: 6px;
+        z-index: 60;
+      }
+      .toast.show {
+        display: block;
+      }
+
+      @media (max-width: 760px) {
+        .doc-title {
+          display: none;
+        }
+        .sidebar {
+          width: 170px;
+          z-index: 15;
+        }
+        .stage {
+          left: 0;
+        }
+        .stage.with-ai {
+          right: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <input type="file" id="pdf-file-input" accept="application/pdf,.pdf" style="display: none" />
+
+    <!-- Top Header -->
+    <div class="topbar">
+      <div class="topbar-left">
+        <button type="button" class="btn" id="btn-sidebar" onclick="toggleSidebar()">Panel</button>
+        <span class="brand">Folyo</span>
+        <span class="doc-title" id="doc-title">Urun_Stratejisi_2026.pdf · Tablet 4.4.4</span>
+      </div>
+      <div class="topbar-right">
+        <button type="button" class="btn" id="btn-ai" onclick="toggleAssistant()">Asistan</button>
+        <button type="button" class="btn" onclick="toggleTheme()" id="btn-theme">Koyu</button>
+        <button type="button" class="btn" onclick="triggerOpenPdf()">PDF Aç</button>
+        <button type="button" class="btn btn-primary" onclick="exportPagePng()">PNG İndir</button>
+      </div>
+    </div>
+
+    <!-- Editing Toolbar -->
+    <div class="toolbar" id="toolbar">
+      <button type="button" class="btn btn-active" id="tool-select" onclick="setTool('select')">Seç</button>
+      <button type="button" class="btn" id="tool-highlight" onclick="setTool('highlight')">Vurgula</button>
+      <button type="button" class="btn" id="tool-draw" onclick="setTool('draw')">Çizim</button>
+      <button type="button" class="btn" id="tool-text" onclick="setTool('text')">Metin</button>
+      <button type="button" class="btn" id="tool-note" onclick="setTool('note')">Not</button>
+      <button type="button" class="btn" id="tool-stamp" onclick="setTool('stamp')">Damga</button>
+      <button type="button" class="btn" id="tool-redact" onclick="setTool('redact')">Sansür</button>
+      <button type="button" class="btn" onclick="openSignatureModal()">İmza</button>
+      <span class="tool-sep"></span>
+      <span class="color-dot selected" id="clr-blue" style="background-color: #2563eb" onclick="setColor('#2563eb', 'clr-blue')"></span>
+      <span class="color-dot" id="clr-yellow" style="background-color: #fde047" onclick="setColor('#fde047', 'clr-yellow')"></span>
+      <span class="color-dot" id="clr-red" style="background-color: #dc2626" onclick="setColor('#dc2626', 'clr-red')"></span>
+      <span class="color-dot" id="clr-green" style="background-color: #16a34a" onclick="setColor('#16a34a', 'clr-green')"></span>
+      <span class="color-dot" id="clr-black" style="background-color: #09090b" onclick="setColor('#09090b', 'clr-black')"></span>
+      <span class="tool-sep"></span>
+      <button type="button" class="btn" onclick="addBlankPage()">Sayfa +</button>
+      <button type="button" class="btn" onclick="rotatePage()">Döndür</button>
+      <button type="button" class="btn btn-danger" id="btn-del-page" onclick="deleteCurrentPage()">Sayfa Sil</button>
+      <button type="button" class="btn" onclick="undoLast()">Geri Al</button>
+      <button type="button" class="btn btn-danger" onclick="clearPageMarks()">Temizle</button>
+    </div>
+
+    <!-- Main Workspace -->
+    <div class="workspace">
+      <div class="sidebar" id="sidebar"></div>
+
+      <div class="stage" id="stage">
+        <div class="sheet-wrap" id="sheet-wrap">
+          <canvas id="pdf-canvas" width="595" height="842"></canvas>
+          <canvas id="draw-canvas" class="draw-overlay" width="595" height="842"></canvas>
+        </div>
+        <iframe id="local-pdf-frame" class="local-pdf-frame" title="Yerel PDF"></iframe>
+      </div>
+
+      <!-- AI Assistant (Pure ES5 XMLHttpRequest) -->
+      <div class="assistant-panel" id="assistant-panel">
+        <div class="ai-title">Belge Asistanı</div>
+        <button type="button" class="btn btn-primary" style="width: 100%; margin: 0 0 6px 0" onclick="aiSummarize()">Tek Tıkla Özetle</button>
+        <textarea id="ai-input" class="ai-textarea" placeholder="Belge hakkında soru sorun veya çevrilecek metni yazın..."></textarea>
+        <select id="ai-lang" class="ai-select">
+          <option value="en">İngilizce'ye Çevir</option>
+          <option value="tr">Türkçe'ye Çevir</option>
+          <option value="az">Azerbaycan Türkçesi'ne Çevir</option>
+          <option value="de">Almanca'ya Çevir</option>
+          <option value="fr">Fransızca'ya Çevir</option>
+          <option value="ru">Rusça'ya Çevir</option>
+        </select>
+        <div style="margin-top: 8px">
+          <button type="button" class="btn" style="margin-left: 0; width: 48%" onclick="aiAsk()">Soru Sor</button>
+          <button type="button" class="btn" style="width: 48%" onclick="aiTranslate()">Çevir</button>
+        </div>
+        <div class="ai-result" id="ai-result">Özet, soru-cevap veya çeviri sonucu burada görünür.</div>
+      </div>
+    </div>
+
+    <!-- Bottom Bar -->
+    <div class="bottombar">
+      <div class="bottom-left">
+        <button type="button" class="btn" id="btn-prev" onclick="prevPage()" style="margin-left: 0">Önceki</button>
+        <span class="page-indicator" id="page-indicator">1 / 4</span>
+        <button type="button" class="btn" id="btn-next" onclick="nextPage()">Sonraki</button>
+        <button type="button" class="btn" onclick="changeZoom(-0.15)">-</button>
+        <span class="page-indicator" id="zoom-indicator">100%</span>
+        <button type="button" class="btn" onclick="changeZoom(0.15)">+</button>
+      </div>
+      <div class="bottom-right">
+        <select id="filter-select" class="btn" onchange="setFilter(this.value)" style="padding: 0 6px">
+          <option value="none">Standart</option>
+          <option value="sepia">Sepya</option>
+          <option value="night">Gece</option>
+        </select>
+        <a href="/?modern=1" class="btn" id="btn-modern">Tam Sürüm</a>
+      </div>
+    </div>
+
+    <!-- Text / Note Modal -->
+    <div class="modal-bg" id="text-modal">
+      <div class="modal-box">
+        <div style="font-weight: bold; font-size: 14px; margin-bottom: 8px" id="text-modal-title">Metin Ekle</div>
+        <textarea id="text-modal-input" class="ai-textarea" placeholder="İçeriği yazın..."></textarea>
+        <div style="margin-top: 10px; text-align: right">
+          <button type="button" class="btn" onclick="closeTextModal()">İptal</button>
+          <button type="button" class="btn btn-primary" onclick="confirmTextModal()">Ekle</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Signature Modal -->
+    <div class="modal-bg" id="sig-modal">
+      <div class="modal-box">
+        <div style="font-weight: bold; font-size: 14px; margin-bottom: 8px">İmza Çizin</div>
+        <canvas id="sig-canvas" width="360" height="140" style="width: 100%; height: 140px; border: 1px dashed #a1a1aa; background-color: #ffffff; border-radius: 6px; touch-action: none"></canvas>
+        <div style="margin-top: 10px; text-align: right">
+          <button type="button" class="btn" onclick="clearSigCanvas()">Temizle</button>
+          <button type="button" class="btn" onclick="closeSigModal()">İptal</button>
+          <button type="button" class="btn btn-primary" onclick="confirmSigModal()">İmzayı Ekle</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script type="text/javascript">
+      // 100% Pure ES5 JavaScript — Built specifically for Android 4.4.4 KitKat (Chromium 30-33)
+      (function () {
+        var BASE_W = 595;
+        var BASE_H = 842;
+
+        var state = {
+          pages: [
+            {
+              id: 'p1',
+              title: 'Kapak',
+              rotation: 0,
+              blank: false,
+              kind: 'cover',
+              text: 'Ürün Stratejisi ve Tasarım Raporu 2026. Çoklu platform deneyimi ve Android 4.4.4 tablet optimizasyonu. Hazırlayan: Folyo Ürün Ekibi, İstanbul.'
+            },
+            {
+              id: 'p2',
+              title: 'Yönetici Özeti',
+              rotation: 0,
+              blank: false,
+              kind: 'summary',
+              text: 'Yönetici Özeti: Hız, erişilebilirlik ve güven. Hafif mod aktifken %68 daha düşük RAM tüketimi, 2.4x hızlı açılış ve eksiksiz Türkçe karakter desteği sağlandı.'
+            },
+            {
+              id: 'p3',
+              title: 'Tasarım Mimarisi',
+              rotation: 0,
+              blank: false,
+              kind: 'design',
+              text: 'Tasarım Mimarisi: Dokunmatik tablet ergonomisi, büyük düğmeler, Sepya ve Gece okuma modları, çizim ve imza panelleri için dokunma kilidi.'
+            },
+            {
+              id: 'p4',
+              title: 'Bütçe ve Plan',
+              rotation: 0,
+              blank: false,
+              kind: 'budget',
+              text: 'Bütçe ve Yol Haritası: PDF Çekirdek Motoru 145.000 TL, Android 4.4.4 Hafif Mod 98.500 TL, İmza ve Damga 72.000 TL, Sansür Motoru 84.000 TL. Toplam 399.500 TL.'
+            }
+          ],
+          marks: {}, // pageId -> array of mark objects
+          currentIndex: 0,
+          zoom: 0.9,
+          tool: 'select',
+          color: '#2563eb',
+          filter: 'none',
+          dark: false,
+          sidebarOpen: window.innerWidth >= 900,
+          assistantOpen: false,
+          localPdfUrl: null,
+          pendingPoint: null,
+          pendingKind: 'text'
+        };
+
+        var drawing = false;
+        var currentStroke = null;
+        var sigDrawing = false;
+        var sigLast = null;
+        var toastTimer = null;
+
+        function byId(id) {
+          return document.getElementById(id);
+        }
+
+        function showToast(msg) {
+          var el = byId('toast');
+          el.textContent = msg;
+          el.className = 'toast show';
+          if (toastTimer) clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () {
+            el.className = 'toast';
+          }, 2400);
+        }
+
+        function getCurrentPage() {
+          return state.pages[state.currentIndex] || state.pages[0];
+        }
+
+        function getMarks(pageId) {
+          if (!state.marks[pageId]) state.marks[pageId] = [];
+          return state.marks[pageId];
+        }
+
+        function renderSidebar() {
+          var sb = byId('sidebar');
+          sb.className = state.sidebarOpen ? 'sidebar' : 'sidebar hidden';
+          var stage = byId('stage');
+          var cls = 'stage';
+          if (!state.sidebarOpen) cls += ' full-left';
+          if (state.assistantOpen) cls += ' with-ai';
+          stage.className = cls;
+
+          var html = '';
+          for (var i = 0; i < state.pages.length; i++) {
+            var p = state.pages[i];
+            var marksCount = getMarks(p.id).length;
+            var activeCls = i === state.currentIndex ? 'page-item active' : 'page-item';
+            html +=
+              '<button type="button" class="' +
+              activeCls +
+              '" onclick="window.__folyoGo(' +
+              i +
+              ')">Sayfa ' +
+              (i + 1) +
+              ' — ' +
+              p.title +
+              '<span class="page-item-sub">' +
+              (p.rotation || 0) +
+              '°' +
+              (marksCount > 0 ? ' · ' + marksCount + ' ek' : '') +
+              '</span></button>';
+          }
+          sb.innerHTML = html;
+        }
+
+        function drawWrapped(ctx, text, x, y, maxW, lh) {
+          var words = text.split(' ');
+          var line = '';
+          var cy = y;
+          for (var i = 0; i < words.length; i++) {
+            var test = line ? line + ' ' + words[i] : words[i];
+            if (ctx.measureText(test).width > maxW && line) {
+              ctx.fillText(line, x, cy);
+              line = words[i];
+              cy += lh;
+            } else {
+              line = test;
+            }
+          }
+          if (line) {
+            ctx.fillText(line, x, cy);
+            cy += lh;
+          }
+          return cy;
+        }
+
+        function renderBasePage() {
+          if (state.localPdfUrl) {
+            byId('sheet-wrap').style.display = 'none';
+            byId('local-pdf-frame').style.display = 'block';
+            return;
+          }
+          byId('sheet-wrap').style.display = 'inline-block';
+          byId('local-pdf-frame').style.display = 'none';
+
+          var p = getCurrentPage();
+          var canvas = byId('pdf-canvas');
+          var dCanvas = byId('draw-canvas');
+          var wrap = byId('sheet-wrap');
+
+          var sideways = p.rotation === 90 || p.rotation === 270;
+          var w = Math.round((sideways ? BASE_H : BASE_W) * state.zoom);
+          var h = Math.round((sideways ? BASE_W : BASE_H) * state.zoom);
+
+          // Memory-safe 1x DPR for Android 4.4.4 KitKat Tablets
+          canvas.width = w;
+          canvas.height = h;
+          dCanvas.width = w;
+          dCanvas.height = h;
+
+          wrap.className = 'sheet-wrap';
+          if (state.filter === 'sepia') wrap.className = 'sheet-wrap filter-sepia';
+          if (state.filter === 'night') wrap.className = 'sheet-wrap filter-night';
+
+          var ctx = canvas.getContext('2d');
+          var bg = '#ffffff';
+          var fg = '#09090b';
+          var sub = '#52525b';
+          var card = '#f4f4f5';
+          var accent = '#2563eb';
+          if (state.filter === 'sepia') {
+            bg = '#f7f1e3';
+            fg = '#3b2f2f';
+            sub = '#5c4d3c';
+            card = '#ede3cc';
+          } else if (state.filter === 'night') {
+            bg = '#18181b';
+            fg = '#f4f4f5';
+            sub = '#a1a1aa';
+            card = '#27272a';
+            accent = '#60a5fa';
+          }
+
+          ctx.fillStyle = bg;
+          ctx.fillRect(0, 0, w, h);
+
+          ctx.save();
+          ctx.translate(w / 2, h / 2);
+          ctx.rotate((p.rotation * Math.PI) / 180);
+          var s = state.zoom;
+          ctx.scale(s, s);
+          ctx.translate(-BASE_W / 2, -BASE_H / 2);
+
+          if (!p.blank) {
+            if (p.kind === 'cover') {
+              ctx.fillStyle = '#0f172a';
+              ctx.fillRect(0, 0, BASE_W, 14);
+              ctx.fillStyle = card;
+              ctx.fillRect(BASE_W - 160, 48, 114, 114);
+              ctx.strokeStyle = accent;
+              ctx.lineWidth = 4;
+              ctx.strokeRect(BASE_W - 134, 74, 62, 62);
+              ctx.fillStyle = accent;
+              ctx.fillRect(BASE_W - 115, 93, 24, 24);
+
+              ctx.fillStyle = accent;
+              ctx.font = 'bold 12px Arial, sans-serif';
+              ctx.fillText('YILLIK DEĞERLENDİRME · 2026', 46, 86);
+
+              ctx.fillStyle = fg;
+              ctx.font = 'bold 42px Arial, sans-serif';
+              ctx.fillText('Ürün Stratejisi', 46, 220);
+              ctx.fillText('ve Tasarım', 46, 268);
+              ctx.fillText('Raporu', 46, 316);
+
+              ctx.fillStyle = accent;
+              ctx.fillRect(46, 342, 64, 5);
+
+              ctx.fillStyle = sub;
+              ctx.font = '16px Arial, sans-serif';
+              drawWrapped(
+                ctx,
+                'Android 4.4.4 tabletler ve düşük bellekli cihazlar için özel olarak optimize edilmiş hızlı PDF görüntüleme ve düzenleme deneyimi.',
+                46,
+                384,
+                470,
+                25
+              );
+
+              ctx.fillStyle = card;
+              ctx.fillRect(46, 490, BASE_W - 92, 180);
+              ctx.fillStyle = fg;
+              ctx.font = 'bold 13px Arial, sans-serif';
+              ctx.fillText('Rapor İçeriği', 68, 526);
+              ctx.font = '12px Arial, sans-serif';
+              ctx.fillStyle = sub;
+              ctx.fillText('01. Yönetici Özeti — Performans ve RAM kazanımları', 68, 560);
+              ctx.fillText('02. Tasarım Mimarisi — Tablet ergonomisi ve okuma modları', 68, 592);
+              ctx.fillText('03. Bütçe ve Yol Haritası — 2026 kaynak planlaması', 68, 624);
+
+              ctx.fillStyle = sub;
+              ctx.font = 'bold 10px Arial, sans-serif';
+              ctx.fillText('HAZIRLAYAN: Folyo Ürün Ekibi   ·   KONUM: İstanbul', 46, 754);
+            } else if (p.kind === 'summary') {
+              ctx.fillStyle = accent;
+              ctx.font = 'bold 11px Arial, sans-serif';
+              ctx.fillText('01. YÖNETİCİ ÖZETİ', 46, 62);
+              ctx.fillStyle = fg;
+              ctx.font = 'bold 26px Arial, sans-serif';
+              ctx.fillText('Hız, Erişilebilirlik ve Güven', 46, 98);
+              ctx.fillStyle = sub;
+              ctx.font = '13px Arial, sans-serif';
+              drawWrapped(
+                ctx,
+                'Android 4.4.4 tabletlerde yüksek kararlılık sağlamak için bellek dostu 1x kanvas işleme, dokunma kilidi ve sıfır bekleme süreli ES5 çekirdeği devreye alındı.',
+                46,
+                136,
+                BASE_W - 92,
+                21
+              );
+              var metrics = [
+                ['%68', 'Az RAM'],
+                ['2.4x', 'Hızlı Açılış'],
+                ['%99', 'Türkçe Uyum']
+              ];
+              for (var mi = 0; mi < metrics.length; mi++) {
+                var mx = 46 + mi * 172;
+                ctx.fillStyle = card;
+                ctx.fillRect(mx, 210, 158, 96);
+                ctx.fillStyle = fg;
+                ctx.font = 'bold 28px Arial, sans-serif';
+                ctx.fillText(metrics[mi][0], mx + 16, 254);
+                ctx.fillStyle = accent;
+                ctx.font = 'bold 12px Arial, sans-serif';
+                ctx.fillText(metrics[mi][1], mx + 16, 282);
+              }
+              // Simple bar chart
+              var bars = [42, 58, 71, 84, 112, 138];
+              var labels = ['Ç1 25', 'Ç2 25', 'Ç3 25', 'Ç4 25', 'Ç1 26', 'Ç2 26'];
+              ctx.fillStyle = fg;
+              ctx.font = 'bold 14px Arial, sans-serif';
+              ctx.fillText('Çeyreklik Belge Hacmi', 46, 360);
+              for (var bi = 0; bi < bars.length; bi++) {
+                var bx = 56 + bi * 82;
+                var bh = bars[bi] * 1.6;
+                var by = 620 - bh;
+                ctx.fillStyle = bi >= 4 ? accent : '#64748b';
+                ctx.fillRect(bx, by, 54, bh);
+                ctx.fillStyle = fg;
+                ctx.font = 'bold 11px Arial, sans-serif';
+                ctx.fillText(String(bars[bi]), bx + 16, by - 8);
+                ctx.fillStyle = sub;
+                ctx.fillText(labels[bi], bx + 8, 642);
+              }
+            } else if (p.kind === 'design') {
+              ctx.fillStyle = accent;
+              ctx.font = 'bold 11px Arial, sans-serif';
+              ctx.fillText('02. TASARIM MİMARİSİ', 46, 62);
+              ctx.fillStyle = fg;
+              ctx.font = 'bold 26px Arial, sans-serif';
+              ctx.fillText('Tablet Ergonomisi ve Araçlar', 46, 98);
+              ctx.fillStyle = sub;
+              ctx.font = '13px Arial, sans-serif';
+              drawWrapped(
+                ctx,
+                'Üstteki araç çubuğundan Vurgula, Çizim, Metin, Not, Damga, Sansür ve İmza araçlarını seçerek doğrudan bu sayfanın üzerine çizim yapabilirsiniz.',
+                46,
+                140,
+                BASE_W - 92,
+                22
+              );
+              ctx.fillStyle = card;
+              ctx.fillRect(46, 220, BASE_W - 92, 420);
+              ctx.strokeStyle = '#94a3b8';
+              ctx.lineWidth = 2;
+              ctx.strokeRect(46, 220, BASE_W - 92, 420);
+              ctx.fillStyle = sub;
+              ctx.font = 'bold 13px Arial, sans-serif';
+              ctx.fillText('Dokunmatik Çizim ve İmza Deneme Alanı', 66, 256);
+              ctx.fillStyle = sub;
+              ctx.fillText('İmza Çizgisi: ____________________________________', 66, 590);
+            } else {
+              ctx.fillStyle = accent;
+              ctx.font = 'bold 11px Arial, sans-serif';
+              ctx.fillText('03. BÜTÇE VE YOL HARİTASI', 46, 62);
+              ctx.fillStyle = fg;
+              ctx.font = 'bold 26px Arial, sans-serif';
+              ctx.fillText('2026 Kaynak Planlaması', 46, 98);
+              var rows = [
+                ['PDF Çekirdek Motoru', 'Tamamlandı', '145.000 TL'],
+                ['Android 4.4.4 Hafif Mod', 'Aktif', '98.500 TL'],
+                ['İmza ve Damga', 'Tamamlandı', '72.000 TL'],
+                ['Güvenli Sansür', 'Tamamlandı', '84.000 TL']
+              ];
+              ctx.fillStyle = '#0f172a';
+              ctx.fillRect(46, 150, BASE_W - 92, 36);
+              ctx.fillStyle = '#ffffff';
+              ctx.font = 'bold 12px Arial, sans-serif';
+              ctx.fillText('Kalem', 60, 173);
+              ctx.fillText('Durum', 310, 173);
+              ctx.fillText('Tutar', 445, 173);
+              for (var ri = 0; ri < rows.length; ri++) {
+                var ry = 186 + ri * 46;
+                ctx.fillStyle = ri % 2 === 0 ? bg : card;
+                ctx.fillRect(46, ry, BASE_W - 92, 46);
+                ctx.fillStyle = fg;
+                ctx.font = '12px Arial, sans-serif';
+                ctx.fillText(rows[ri][0], 60, ry + 27);
+                ctx.fillStyle = sub;
+                ctx.fillText(rows[ri][1], 310, ry + 27);
+                ctx.fillStyle = fg;
+                ctx.font = 'bold 12px Arial, sans-serif';
+                ctx.fillText(rows[ri][2], 445, ry + 27);
+              }
+              ctx.fillStyle = card;
+              ctx.fillRect(46, 370, BASE_W - 92, 46);
+              ctx.fillStyle = accent;
+              ctx.font = 'bold 14px Arial, sans-serif';
+              ctx.fillText('Toplam Bütçe: 399.500 TL', 60, 398);
+            }
+
+            // Footer
+            ctx.fillStyle = sub;
+            ctx.font = '10px Arial, sans-serif';
+            ctx.fillText(
+              'Folyo Tablet · ' + p.title + '   |   Sayfa ' + (state.currentIndex + 1) + ' / ' + state.pages.length,
+              46,
+              BASE_H - 28
+            );
+          }
+
+          ctx.restore();
+          renderOverlay();
+        }
+
+        function renderOverlay() {
+          var p = getCurrentPage();
+          var dCanvas = byId('draw-canvas');
+          var ctx = dCanvas.getContext('2d');
+          var w = dCanvas.width;
+          var h = dCanvas.height;
+          ctx.clearRect(0, 0, w, h);
+
+          var list = getMarks(p.id);
+          for (var i = 0; i < list.length; i++) {
+            var m = list[i];
+            ctx.save();
+            if (m.type === 'draw' || m.type === 'highlight') {
+              ctx.strokeStyle = m.color;
+              ctx.lineWidth = m.type === 'highlight' ? 16 * state.zoom : 3 * state.zoom;
+              ctx.lineCap = m.type === 'highlight' ? 'square' : 'round';
+              ctx.lineJoin = 'round';
+              ctx.globalAlpha = m.type === 'highlight' ? 0.42 : 1;
+              ctx.beginPath();
+              for (var j = 0; j < m.points.length; j++) {
+                var px = m.points[j].x * w;
+                var py = m.points[j].y * h;
+                if (j === 0) ctx.moveTo(px, py);
+                else ctx.lineTo(px, py);
+              }
+              ctx.stroke();
+            } else if (m.type === 'text') {
+              ctx.fillStyle = m.color;
+              ctx.font = 'bold ' + Math.round(14 * state.zoom) + 'px Arial, sans-serif';
+              ctx.fillText(m.text, m.x * w, m.y * h);
+            } else if (m.type === 'note') {
+              var nx = m.x * w;
+              var ny = m.y * h;
+              ctx.fillStyle = '#fde047';
+              ctx.fillRect(nx, ny, 160 * state.zoom, 62 * state.zoom);
+              ctx.strokeStyle = '#ca8a04';
+              ctx.lineWidth = 1;
+              ctx.strokeRect(nx, ny, 160 * state.zoom, 62 * state.zoom);
+              ctx.fillStyle = '#18181b';
+              ctx.font = Math.round(11 * state.zoom) + 'px Arial, sans-serif';
+              drawWrapped(ctx, m.text, nx + 8, ny + 18, 144 * state.zoom, 14 * state.zoom);
+            } else if (m.type === 'stamp') {
+              var sx = m.x * w;
+              var sy = m.y * h;
+              ctx.translate(sx, sy);
+              ctx.rotate(-0.18);
+              ctx.strokeStyle = '#16a34a';
+              ctx.lineWidth = 3;
+              ctx.strokeRect(-65 * state.zoom, -20 * state.zoom, 130 * state.zoom, 40 * state.zoom);
+              ctx.fillStyle = '#16a34a';
+              ctx.font = 'bold ' + Math.round(15 * state.zoom) + 'px Arial, sans-serif';
+              ctx.textAlign = 'center';
+              ctx.fillText('ONAYLANDI', 0, 5 * state.zoom);
+            } else if (m.type === 'redact') {
+              ctx.fillStyle = '#09090b';
+              ctx.fillRect(m.x * w, m.y * h, m.w * w, m.h * h);
+            } else if (m.type === 'sig' && m.img) {
+              ctx.drawImage(m.img, m.x * w, m.y * h, 140 * state.zoom, 54 * state.zoom);
+            }
+            ctx.restore();
+          }
+
+          if (currentStroke && currentStroke.points.length > 0) {
+            ctx.save();
+            ctx.strokeStyle = currentStroke.color;
+            ctx.lineWidth = currentStroke.type === 'highlight' ? 16 * state.zoom : 3 * state.zoom;
+            ctx.lineCap = 'round';
+            ctx.globalAlpha = currentStroke.type === 'highlight' ? 0.42 : 1;
+            ctx.beginPath();
+            for (var k = 0; k < currentStroke.points.length; k++) {
+              var cx = currentStroke.points[k].x * w;
+              var cy = currentStroke.points[k].y * h;
+              if (k === 0) ctx.moveTo(cx, cy);
+              else ctx.lineTo(cx, cy);
+            }
+            ctx.stroke();
+            ctx.restore();
+          }
+        }
+
+        function updateUI() {
+          byId('page-indicator').innerHTML = state.currentIndex + 1 + ' / ' + state.pages.length;
+          byId('zoom-indicator').innerHTML = Math.round(state.zoom * 100) + '%';
+          byId('btn-prev').disabled = state.currentIndex <= 0;
+          byId('btn-next').disabled = state.currentIndex >= state.pages.length - 1;
+          byId('btn-del-page').disabled = state.pages.length <= 1;
+          renderSidebar();
+          renderBasePage();
+        }
+
+        function getNormPos(el, clientX, clientY) {
+          var rect = el.getBoundingClientRect();
+          return {
+            x: Math.max(0, Math.min(1, (clientX - rect.left) / Math.max(1, rect.width))),
+            y: Math.max(0, Math.min(1, (clientY - rect.top) / Math.max(1, rect.height)))
+          };
+        }
+
+        var drawCanvas = byId('draw-canvas');
+        function handleDown(cx, cy) {
+          var pt = getNormPos(drawCanvas, cx, cy);
+          if (state.tool === 'draw' || state.tool === 'highlight') {
+            drawing = true;
+            currentStroke = {
+              type: state.tool,
+              color: state.tool === 'highlight' ? '#fde047' : state.color,
+              points: [pt]
+            };
+          } else if (state.tool === 'text' || state.tool === 'note') {
+            state.pendingPoint = pt;
+            state.pendingKind = state.tool;
+            byId('text-modal-title').innerHTML = state.tool === 'note' ? 'Yapışkan Not Ekle' : 'Metin Ekle';
+            byId('text-modal-input').value = '';
+            byId('text-modal').className = 'modal-bg open';
+          } else if (state.tool === 'stamp') {
+            getMarks(getCurrentPage().id).push({ type: 'stamp', x: pt.x, y: pt.y });
+            updateUI();
+            showToast('Damga eklendi');
+          } else if (state.tool === 'redact') {
+            getMarks(getCurrentPage().id).push({
+              type: 'redact',
+              x: Math.max(0, pt.x - 0.1),
+              y: Math.max(0, pt.y - 0.02),
+              w: 0.22,
+              h: 0.045
+            });
+            updateUI();
+            showToast('Sansür bandı eklendi');
+          }
+        }
+        function handleMove(cx, cy) {
+          if (!drawing || !currentStroke) return;
+          currentStroke.points.push(getNormPos(drawCanvas, cx, cy));
+          renderOverlay();
+        }
+        function handleUp() {
+          if (!drawing || !currentStroke) return;
+          getMarks(getCurrentPage().id).push(currentStroke);
+          currentStroke = null;
+          drawing = false;
+          updateUI();
+        }
+
+        drawCanvas.addEventListener('mousedown', function (e) {
+          handleDown(e.clientX, e.clientY);
+        });
+        drawCanvas.addEventListener('mousemove', function (e) {
+          handleMove(e.clientX, e.clientY);
+        });
+        drawCanvas.addEventListener('mouseup', handleUp);
+        drawCanvas.addEventListener('touchstart', function (e) {
+          if (state.tool === 'select') return;
+          var t = e.touches[0];
+          if (!t) return;
+          e.preventDefault();
+          handleDown(t.clientX, t.clientY);
+        });
+        drawCanvas.addEventListener('touchmove', function (e) {
+          if (!drawing) return;
+          var t = e.touches[0];
+          if (!t) return;
+          e.preventDefault();
+          handleMove(t.clientX, t.clientY);
+        });
+        drawCanvas.addEventListener('touchend', function () {
+          if (drawing) handleUp();
+        });
+
+        // Signature pad events
+        var sigCanvas = byId('sig-canvas');
+        function sigDown(cx, cy) {
+          sigDrawing = true;
+          var r = sigCanvas.getBoundingClientRect();
+          sigLast = {
+            x: ((cx - r.left) / r.width) * sigCanvas.width,
+            y: ((cy - r.top) / r.height) * sigCanvas.height
+          };
+        }
+        function sigMove(cx, cy) {
+          if (!sigDrawing || !sigLast) return;
+          var r = sigCanvas.getBoundingClientRect();
+          var nx = ((cx - r.left) / r.width) * sigCanvas.width;
+          var ny = ((cy - r.top) / r.height) * sigCanvas.height;
+          var sctx = sigCanvas.getContext('2d');
+          sctx.strokeStyle = '#0f172a';
+          sctx.lineWidth = 3;
+          sctx.lineCap = 'round';
+          sctx.beginPath();
+          sctx.moveTo(sigLast.x, sigLast.y);
+          sctx.lineTo(nx, ny);
+          sctx.stroke();
+          sigLast = { x: nx, y: ny };
+        }
+        sigCanvas.addEventListener('mousedown', function (e) { sigDown(e.clientX, e.clientY); });
+        sigCanvas.addEventListener('mousemove', function (e) { sigMove(e.clientX, e.clientY); });
+        sigCanvas.addEventListener('mouseup', function () { sigDrawing = false; });
+        sigCanvas.addEventListener('touchstart', function (e) {
+          var t = e.touches[0];
+          if (!t) return;
+          e.preventDefault();
+          sigDown(t.clientX, t.clientY);
+        });
+        sigCanvas.addEventListener('touchmove', function (e) {
+          var t = e.touches[0];
+          if (!t) return;
+          e.preventDefault();
+          sigMove(t.clientX, t.clientY);
+        });
+        sigCanvas.addEventListener('touchend', function () { sigDrawing = false; });
+
+        // Local PDF Open (graceful fallback iframe/embed on Android 4.4.4)
+        byId('pdf-file-input').addEventListener('change', function (e) {
+          var file = e.target.files && e.target.files[0];
+          if (!file) return;
+          try {
+            if (window.URL && window.URL.createObjectURL) {
+              if (state.localPdfUrl) window.URL.revokeObjectURL(state.localPdfUrl);
+              state.localPdfUrl = window.URL.createObjectURL(file);
+              byId('local-pdf-frame').src = state.localPdfUrl;
+              byId('doc-title').textContent = file.name;
+              renderBasePage();
+              showToast(file.name + ' açıldı');
+            }
+          } catch (err) {
+            showToast('PDF açılamadı');
+          }
+        });
+
+        // Pure ES5 XMLHttpRequest AI helper
+        function callAi(payload, done) {
+          var resEl = byId('ai-result');
+          resEl.textContent = 'İşleniyor...';
+          var xhr = new XMLHttpRequest();
+          xhr.open('POST', '/api/ai/assistant', true);
+          xhr.setRequestHeader('Content-Type', 'application/json');
+          xhr.onreadystatechange = function () {
+            if (xhr.readyState !== 4) return;
+            try {
+              var data = JSON.parse(xhr.responseText || '{}');
+              if (xhr.status >= 200 && xhr.status < 300 && data.text) {
+                resEl.textContent = data.text;
+                if (done) done(data.text);
+              } else {
+                resEl.textContent = data.error || 'Asistan yanıt veremedi.';
+              }
+            } catch (err) {
+              resEl.textContent = 'Bağlantı hatası.';
+            }
+          };
+          xhr.send(JSON.stringify(payload));
+        }
+
+        function allDocText() {
+          var parts = [];
+          for (var i = 0; i < state.pages.length; i++) {
+            parts.push('Sayfa ' + (i + 1) + ': ' + (state.pages[i].text || ''));
+          }
+          return parts.join('\n\n');
+        }
+
+        // Global UI Handlers
+        window.__folyoGo = function (idx) {
+          state.localPdfUrl = null;
+          state.currentIndex = idx;
+          if (window.innerWidth < 760) state.sidebarOpen = false;
+          updateUI();
+        };
+        window.toggleSidebar = function () {
+          state.sidebarOpen = !state.sidebarOpen;
+          fitTablet();
+          updateUI();
+        };
+        window.toggleAssistant = function () {
+          state.assistantOpen = !state.assistantOpen;
+          byId('assistant-panel').className = state.assistantOpen
+            ? 'assistant-panel open'
+            : 'assistant-panel';
+          if (window.innerWidth < 900 && state.assistantOpen) state.sidebarOpen = false;
+          fitTablet();
+          updateUI();
+        };
+        window.toggleTheme = function () {
+          state.dark = !state.dark;
+          document.body.className = state.dark ? 'dark' : '';
+          byId('btn-theme').innerHTML = state.dark ? 'Açık' : 'Koyu';
+          renderBasePage();
+        };
+        window.triggerOpenPdf = function () {
+          byId('pdf-file-input').click();
+        };
+        window.setTool = function (tool) {
+          state.tool = tool;
+          var ids = ['select', 'highlight', 'draw', 'text', 'note', 'stamp', 'redact'];
+          for (var i = 0; i < ids.length; i++) {
+            byId('tool-' + ids[i]).className = ids[i] === tool ? 'btn btn-active' : 'btn';
+          }
+        };
+        window.setColor = function (hex, dotId) {
+          state.color = hex;
+          var dots = ['clr-blue', 'clr-yellow', 'clr-red', 'clr-green', 'clr-black'];
+          for (var i = 0; i < dots.length; i++) {
+            byId(dots[i]).className = dots[i] === dotId ? 'color-dot selected' : 'color-dot';
+          }
+        };
+        window.prevPage = function () {
+          if (state.currentIndex > 0) {
+            state.currentIndex -= 1;
+            updateUI();
+          }
+        };
+        window.nextPage = function () {
+          if (state.currentIndex < state.pages.length - 1) {
+            state.currentIndex += 1;
+            updateUI();
+          }
+        };
+        window.changeZoom = function (delta) {
+          var next = Math.round((state.zoom + delta) * 100) / 100;
+          if (next < 0.5) next = 0.5;
+          if (next > 1.8) next = 1.8;
+          state.zoom = next;
+          updateUI();
+        };
+        window.setFilter = function (f) {
+          state.filter = f;
+          renderBasePage();
+        };
+        window.addBlankPage = function () {
+          state.localPdfUrl = null;
+          state.pages.splice(state.currentIndex + 1, 0, {
+            id: 'pg_' + new Date().getTime(),
+            title: 'Boş Sayfa',
+            rotation: 0,
+            blank: true,
+            kind: 'blank',
+            text: ''
+          });
+          state.currentIndex += 1;
+          updateUI();
+          showToast('Boş sayfa eklendi');
+        };
+        window.rotatePage = function () {
+          var p = getCurrentPage();
+          p.rotation = ((p.rotation || 0) + 90) % 360;
+          updateUI();
+        };
+        window.deleteCurrentPage = function () {
+          if (state.pages.length <= 1) return;
+          state.pages.splice(state.currentIndex, 1);
+          if (state.currentIndex >= state.pages.length) {
+            state.currentIndex = state.pages.length - 1;
+          }
+          updateUI();
+          showToast('Sayfa silindi');
+        };
+        window.undoLast = function () {
+          var list = getMarks(getCurrentPage().id);
+          if (list.length > 0) {
+            list.pop();
+            updateUI();
+            showToast('Geri alındı');
+          }
+        };
+        window.clearPageMarks = function () {
+          state.marks[getCurrentPage().id] = [];
+          updateUI();
+          showToast('Sayfa temizlendi');
+        };
+        window.closeTextModal = function () {
+          byId('text-modal').className = 'modal-bg';
+        };
+        window.confirmTextModal = function () {
+          var val = byId('text-modal-input').value;
+          if (val && state.pendingPoint) {
+            getMarks(getCurrentPage().id).push({
+              type: state.pendingKind,
+              x: state.pendingPoint.x,
+              y: state.pendingPoint.y,
+              color: state.color,
+              text: val
+            });
+            updateUI();
+          }
+          window.closeTextModal();
+        };
+        window.openSignatureModal = function () {
+          byId('sig-modal').className = 'modal-bg open';
+        };
+        window.closeSigModal = function () {
+          byId('sig-modal').className = 'modal-bg';
+        };
+        window.clearSigCanvas = function () {
+          sigCanvas.getContext('2d').clearRect(0, 0, sigCanvas.width, sigCanvas.height);
+        };
+        window.confirmSigModal = function () {
+          var dataUrl = sigCanvas.toDataURL('image/png');
+          var img = new Image();
+          img.onload = function () {
+            getMarks(getCurrentPage().id).push({
+              type: 'sig',
+              x: 0.35,
+              y: 0.72,
+              img: img
+            });
+            updateUI();
+            showToast('İmza eklendi');
+          };
+          img.src = dataUrl;
+          window.closeSigModal();
+        };
+        window.exportPagePng = function () {
+          try {
+            var baseC = byId('pdf-canvas');
+            var overC = byId('draw-canvas');
+            var merged = document.createElement('canvas');
+            merged.width = baseC.width;
+            merged.height = baseC.height;
+            var mctx = merged.getContext('2d');
+            mctx.drawImage(baseC, 0, 0);
+            mctx.drawImage(overC, 0, 0);
+            var url = merged.toDataURL('image/png');
+            var a = document.createElement('a');
+            a.href = url;
+            a.download = 'folyo_sayfa_' + (state.currentIndex + 1) + '.png';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            showToast('PNG indiriliyor');
+          } catch (err) {
+            showToast('PNG dışa aktarılamadı');
+          }
+        };
+        window.aiSummarize = function () {
+          callAi({
+            action: 'summarize',
+            docTitle: byId('doc-title').textContent,
+            documentText: allDocText(),
+            summaryStyle: 'bullets'
+          });
+        };
+        window.aiAsk = function () {
+          var q = byId('ai-input').value;
+          if (!q) {
+            showToast('Lütfen bir soru yazın');
+            return;
+          }
+          callAi({
+            action: 'qa',
+            docTitle: byId('doc-title').textContent,
+            documentText: allDocText(),
+            question: q,
+            history: []
+          });
+        };
+        window.aiTranslate = function () {
+          var txt = byId('ai-input').value || getCurrentPage().text || '';
+          callAi({
+            action: 'translate',
+            docTitle: byId('doc-title').textContent,
+            text: txt,
+            targetLang: byId('ai-lang').value
+          });
+        };
+
+        // Auto-fit nicely on both width and height of tablet viewport
+        function fitTablet() {
+          var sideW = state.sidebarOpen && window.innerWidth >= 760 ? 196 : 0;
+          var aiW = state.assistantOpen && window.innerWidth >= 760 ? 290 : 0;
+          var availW = Math.max(240, window.innerWidth - sideW - aiW - 36);
+          var availH = Math.max(240, window.innerHeight - 104 - 50 - 32);
+          var zw = availW / BASE_W;
+          var zh = availH / BASE_H;
+          var z = Math.min(1.0, Math.max(0.5, Math.min(zw, zh)));
+          state.zoom = Math.round(z * 100) / 100;
+        }
+        var resizeTimer = null;
+        window.addEventListener('resize', function () {
+          if (resizeTimer) clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(function () {
+            if (window.innerWidth < 900 && state.sidebarOpen) {
+              state.sidebarOpen = false;
+            }
+            fitTablet();
+            updateUI();
+          }, 120);
+        });
+        fitTablet();
+        updateUI();
+      })();
+    </script>
+  </body>
+</html>

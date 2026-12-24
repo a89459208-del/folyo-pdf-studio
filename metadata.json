@@ -1,0 +1,6 @@
+{
+  "name": "Folyo — PDF Stüdyo",
+  "description": "Premium tasarımlı PDF görüntüleyici ve düzenleyici: açıklama ekleme, imza, filigran, sansürleme, birleştirme, bölme, sayfa düzenleme ve sesli okuma.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=3.0, user-scalable=yes"
+    />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="theme-color" content="#18181b" />
+    <meta name="format-detection" content="telephone=no" />
+    <title>Folyo — PDF Stüdyo</title>
+    <meta
+      name="description"
+      content="Premium tasarımlı PDF görüntüleyici ve düzenleyici: açıklama ekleme, imza, filigran, sansürleme, birleştirme, bölme, sayfa düzenleme, sesli okuma ve Android 4.4.4 hafif mod optimizasyonu."
+    />
+    <meta property="og:title" content="Folyo — PDF Stüdyo" />
+    <meta
+      property="og:description"
+      content="Premium tasarımlı PDF görüntüleyici ve düzenleyici: açıklama ekleme, imza, filigran, sansürleme, birleştirme, bölme, sayfa düzenleme, sesli okuma ve Android 4.4.4 hafif mod optimizasyonu."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      // ES5-safe instant-boot redirect for Android 4.4.4 / legacy WebView / non-module browsers
+      (function () {
+        try {
+          var search = window.location.search || '';
+          var forceModern = search.indexOf('modern=1') !== -1;
+          var forceTablet = search.indexOf('tablet=1') !== -1 || search.indexOf('kitkat=1') !== -1;
+          var ua = navigator.userAgent || '';
+          var isKitKat = /Android\s*4\.[0-4]/i.test(ua);
+          var isOldAndroid = /Android\s*5\./i.test(ua);
+          var chromeMatch = ua.match(/Chrome\/(\d+)/i);
+          var isOldChrome = chromeMatch && parseInt(chromeMatch[1], 10) < 61;
+          var noEsModules = !('noModule' in document.createElement('script'));
+          var lowMem = typeof navigator.deviceMemory === 'number' && navigator.deviceMemory <= 2;
+
+          if (forceTablet || (!forceModern && (isKitKat || isOldChrome || noEsModules))) {
+            window.location.replace('/kitkat-tablet.html');
+            return;
+          }
+          if (isOldAndroid || lowMem) {
+            document.documentElement.className += ' legacy-mode';
+          }
+          if (!Object.assign) {
+            Object.assign = function (target) {
+              if (target == null) throw new TypeError('Cannot convert undefined or null to object');
+              var to = Object(target);
+              for (var i = 1; i < arguments.length; i++) {
+                var nextSource = arguments[i];
+                if (nextSource != null) {
+                  for (var key in nextSource) {
+                    if (Object.prototype.hasOwnProperty.call(nextSource, key)) {
+                      to[key] = nextSource[key];
+                    }
+                  }
+                }
+              }
+              return to;
+            };
+          }
+          if (!Math.trunc) {
+            Math.trunc = function (v) {
+              v = +v;
+              return (v - (v % 1)) || (!isFinite(v) || v === 0 ? v : v < 0 ? -0 : 0);
+            };
+          }
+        } catch (e) {
+          // Ignore shim errors on restricted WebViews
+        }
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-zinc-100 text-zinc-900 antialiased dark:bg-[#0D0F14] dark:text-zinc-100">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
